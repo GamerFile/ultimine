@@ -1,0 +1,20 @@
+# Dependencies & local tooling
+node_modules/
+package.json
+package-lock.json
+deploy.ps1
+.vscode/
+.UtilsMine/
+
+# Archived / experimental versions
+legacy/
+
+# Built addon packages (auto-built by GitHub Actions release.yml)
+*.mcaddon
+*.mcpack
+
+# Local CurseForge / showcase media in root (preserves BP/ & RP/ assets)
+curseforge_description.md
+/*.gif
+/*.png
+/*.jpg

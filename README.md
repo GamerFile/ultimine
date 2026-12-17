@@ -1,6 +1,6 @@
 # File's Ultimine
 
-**File's Ultimine v1.3.3** — An unofficial Bedrock remake of Java's FTB Ultimine, featuring universal add-on compatibility, intelligent mining validation, and optimized performance.
+**File's Ultimine v1.3.5** — An unofficial Bedrock remake of Java's FTB Ultimine, featuring universal add-on compatibility, intelligent mining validation, and optimized performance.
 
 This repository contains both the Behavior Pack (BP) with scripting and the Resource Pack (RP) for visual elements.
 
@@ -10,14 +10,13 @@ Repository: [GamerFile/ultimine tree - main](https://github.com/GamerFile/ultimi
 
 - **Universal Add-on Compatibility**: Automatically works with any custom tool, block, or ore from other behavior packs and add-ons. No manual configuration needed.
 - **Multiple Mining Patterns**: Shapeless, Small Tunnel, Small Square (3x3), Large Tunnel (3x3), Mining Tunnel, Escape Tunnel
-- **Intelligent Mining Validation**: Respects tool levels—you won't waste durability trying to mine blocks your tool can't harvest
+- **Intelligent Mining Validation**: Respects tool levels — you won't waste durability trying to mine blocks your tool can't harvest
 - **Performance Optimized**: 90% reduction in memory allocation during block highlights and mining. Stutter-free performance on all devices
 - **Smart Block Highlighting**: Resource-friendly preview holograms with responsive visual feedback
-- **Native Tool Actions**: 
-  - Create Farmland with Hoe
-  - Make Grass Paths with Shovel
-  - Strip logs with Axe
-  - Scrape copper blocks with Axe
+- **Crop Harvesting & Auto-Replant**: Right-click mature crops to harvest entire fields and auto-replant them
+- **Grass & Wildflower Clearing**: Bridges small air gaps to select non-adjacent grass and flowers in a single swing
+- **Native Tool Actions**: Create Farmland with Hoe, Grass Paths with Shovel, strip/scrape logs and copper with Axe
+- **Full XP Support**: Drops XP orbs for ores, all Sculk blocks (without Silk Touch), and Monster Spawners
 - **Massive Block Selection**: Mine up to 64 blocks at once
 - **Built with Bedrock Script API** using `@minecraft/server 2.6.0` and `@minecraft/common 1.2.0`
 
@@ -92,17 +91,18 @@ Once installed, simply hold a mining tool and look at a block. Ultimine will:
    - **Custom Tools**: Work with any tool from other add-ons
 
 ### Configuration
-- **Mining Radius**: Up to 64 blocks can be mined at once
-- **Excluded Blocks**: Air, bedrock, water, lava, fire, light blocks, etc. are protected
+- **Mining Radius**: Up to 64 blocks can be mined at once (`MAX_BLOCKS` in `BP/scripts/config.js`)
+- **Excluded Blocks**: Air, bedrock, water, lava, fire, light blocks, etc. are protected (`EXCLUDED_BLOCKS`)
 - **Pattern Selection**: Use hotbar slots to switch mining patterns (see `slotMessageMap` in `BP/scripts/config.js`)
 
 ### Project Structure
 - `BP/scripts/index.js` — Entry point and event subscription hub
-- `BP/scripts/config.js` — Configuration, block groups, and mining patterns
-- `BP/scripts/mining.js` — Core mining logic and block validation
-- `BP/scripts/state.js` — Game state management
-- `BP/scripts/utils.js` — Utility functions
-- `BP/scripts/events/` — Event handlers (block break, interaction, combo input)
+- `BP/scripts/config.js` — Configuration, block groups, crop data, and mining patterns
+- `BP/scripts/mining.js` — Core mining logic, tool validation, block selection, and XP/ore checks
+- `BP/scripts/highlight.js` — Per-block wireframe hologram rendering
+- `BP/scripts/state.js` — Per-player runtime state management
+- `BP/scripts/utils.js` — Utility functions (`Vec3`, `runJob`, crop/vegetation helpers)
+- `BP/scripts/events/` — Event handlers (`breakBlock.js`, `interactBlock.js`, `comboInput.js`)
 - `RP/` — Visual assets (models, textures, animations, materials)
 
 For detailed API information, refer to the official [Minecraft Bedrock Script API documentation](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/scripting/index)
@@ -159,10 +159,11 @@ See the [LICENSE](LICENSE) file in this repository for full licensing informatio
 
 See [CHANGELOG.md](changelog.md) for a detailed history of updates, bug fixes, and new features.
 
-### Latest Release (v1.3.3)
-- **Axe Copper Scraping Support**: Axes can now select and scrape scrapable copper blocks
-- **Targeted Copper Validation**: Only valid scrapable copper states are highlighted
-- Refined tool interaction patterns
+### Latest Release (v1.3.5)
+- **XP Drop Fix**: Added Sculk family (`sculk`, `sculk_catalyst`, `sculk_sensor`, `calibrated_sculk_sensor`, `sculk_shrieker`, `sculk_vein`) and `mob_spawner` alongside ores for XP orb drops
+- **Crop Harvesting & Auto-Replant**: Right-click mature crops to harvest and replant entire fields
+- **Grass & Wildflower Clearing**: Bridges small air gaps for non-adjacent grass/flowers
+- *Note: v1.4.0 (modularity & in-game config overhaul) is archived as experimental in `legacy/Ultimine_v1.4.0_experimental/`*
 
 ## Support & Contact
 

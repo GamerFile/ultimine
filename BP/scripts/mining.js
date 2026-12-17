@@ -5,6 +5,8 @@ import { blockGroups, EXCLUDED_BLOCKS, MAX_BLOCKS } from "./config.js";
 
 export const isOre = (id) => id.includes("ore") || id.includes("ancient_debris");
 
+export const isXpBlock = (id) => isOre(id) || id.includes("sculk") || id === "minecraft:mob_spawner";
+
 export function canMine(block, tool, player) {
     if (player) {
         try {

@@ -2,7 +2,7 @@
 import { system, world } from "@minecraft/server";
 import { Vec3, giveItem, runJob } from "utils";
 import { getPlayerData, clearHighlights, isHungry } from "../state.js";
-import { getBlocksForMode, isOre } from "../mining.js";
+import { getBlocksForMode, isXpBlock } from "../mining.js";
 
 world.beforeEvents.playerBreakBlock.subscribe(ev => {
     const { player, block } = ev;
@@ -60,9 +60,9 @@ world.beforeEvents.playerBreakBlock.subscribe(ev => {
             });
             b.setType("air");
 
-            if (isOre(blockTypeId) && !hasSilkTouch) {
+            if (isXpBlock(blockTypeId) && (!hasSilkTouch || blockTypeId === "minecraft:mob_spawner")) {
                 try {
-                    b.dimension.runCommand(`summon xp_orb ${dropTarget.toUse()}`);
+                    b.dimension.spawnEntity("minecraft:xp_orb", dropTarget);
                 } catch (e) { }
             }
 

@@ -2,13 +2,22 @@
 
 All notable changes to **File's Ultimine** will be documented in this file.
 
+## [1.3.5] - 2026-12-17
+
+### 🚀 Files Ultimine v1.3.5 - XP Drops Fix
+
+This update fixes experience orb drops for all non-ore blocks that yield XP when mined.
+
+#### 🐛 Bug Fixes
+*   **All XP-Dropping Blocks Fixed**: Fixed an issue where non-ore blocks that drop experience when mined without Silk Touch did not spawn XP orbs. Now covers all XP-dropping blocks alongside ores:
+    *   **Sculk Family**: `minecraft:sculk`, `minecraft:sculk_catalyst`, `minecraft:sculk_sensor`, `minecraft:calibrated_sculk_sensor`, `minecraft:sculk_shrieker`, and `minecraft:sculk_vein` (when mined without Silk Touch).
+    *   **Monster Spawner**: `minecraft:mob_spawner` (drops XP even with Silk Touch).
+
 ## [1.3.4] - 2026-08-19
 
 ### 🚀 Files Ultimine v1.3.4 - Crop Harvesting & Grass Handling Update
 
 This update introduces right-click crop harvesting with auto-replanting and special non-adjacent grass clearing.
-
-#### 🌟 What's New & Improved
 *   **🌾 Right-Click Crop Harvesting & Auto-Replant**:
     *   Right-clicking any mature crop (Wheat, Carrots, Potatoes, Beetroots, Nether Wart, Cocoa, Sweet Berries) with an empty hand, seeds, or a tool will instantly harvest the entire connected crop field and automatically replant the crops back to stage 0!
 *   **🌿 Special Handling for Grass & Wildflowers**:
